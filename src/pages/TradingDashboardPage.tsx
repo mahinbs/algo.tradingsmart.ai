@@ -12,7 +12,7 @@ import {
   TrendingUp, TrendingDown, ChevronDown, Plus,
   Trash2, ToggleLeft, ToggleRight, Webhook, BookOpen,
   AlertTriangle, CheckCircle2, ExternalLink, Clock, ChevronRight, LineChart, ScrollText, Target,
-  ShieldCheck,
+  ShieldCheck, LogOut,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -970,10 +970,30 @@ function LiveDashboard({ broker }: { broker: string }) {
     navigate(`/trading-dashboard?tab=${v}`, { replace: true });
   };
 
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast.error("Failed to sign out");
+      return;
+    }
+    navigate("/auth", { replace: true });
+  };
+
   return (
     <TradingDashboardShell broker={broker}>
       <div className="grid grid-cols-1 gap-5 items-start">
         <div className="min-w-0">
+          <div className="mb-3 flex justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => void handleSignOut()}
+              className="border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              Sign out
+            </Button>
+          </div>
           <Tabs
             value={activeTab}
             onValueChange={(v) => setTab(v as "portfolio" | "options")}

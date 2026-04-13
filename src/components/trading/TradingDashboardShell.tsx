@@ -10,7 +10,6 @@ import {
 } from "@/services/openalgoIntegrationService";
 import { EntryPointNotificationsHeaderButton } from "@/components/EntryPointNotificationsBell";
 import { ScheduledDigestClientTrigger } from "@/components/ScheduledDigestClientTrigger";
-import { DashboardShellLayout } from "../layout/DashboardShellLayout";
 
 // ── Market status (IST) — shared by algo trading pages ─────────────────────────
 
@@ -172,7 +171,6 @@ export function TradingDashboardShell({ broker, children, pageTitle, hideHeader 
   }, [hideHeader, refreshBrokerHeader]);
 
   return (
-    <DashboardShellLayout>
       <div className="min-h-screen bg-black text-zinc-100">
         <ScheduledDigestClientTrigger />
         {!hideHeader && <header className="sticky top-0 z-50 border-b border-zinc-800 bg-black/90 backdrop-blur-xl">
@@ -234,16 +232,13 @@ export function TradingDashboardShell({ broker, children, pageTitle, hideHeader 
           {children}
         </main>
       </div>
-    </DashboardShellLayout>
   );
 }
 
 export function TradingDashboardLoadingScreen() {
   return (
-    <DashboardShellLayout>
       <div className="min-h-screen bg-black flex items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-teal-500" />
       </div>
-    </DashboardShellLayout>
   );
 }

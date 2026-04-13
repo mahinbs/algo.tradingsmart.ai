@@ -254,9 +254,9 @@ const AuthPage = () => {
       if (role === "affiliate") navigate("/affiliate/dashboard", { replace: true });
       else if (role === "user") {
         if (isMobile) {
-          navigate("/trading-dashboard?tab=options", { replace: true });
+          navigate("/", { replace: true });
         } else {
-          navigate("/home", { replace: true });
+          navigate("/", { replace: true });
         }
       }
     };
@@ -630,7 +630,7 @@ const AuthPage = () => {
       setForgotPassword("");
       setForgotPasswordConfirm("");
       if (!data.session) {
-        navigate("/home", { replace: true });
+        navigate("/", { replace: true });
       }
     } finally {
       setIsLoading(false);
@@ -834,10 +834,10 @@ const AuthPage = () => {
             generic={genericEmailRateLimit && !emailCooldown.active}
           />
           <Tabs defaultValue="signin" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-4">
+            {/* <TabsList className="grid w-full grid-cols-2 mb-4">
               <TabsTrigger value="signin">Sign In</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
-            </TabsList>
+            </TabsList> */}
 
             <TabsContent value="signin">
               <form onSubmit={handleSignIn} className="space-y-4">
@@ -881,7 +881,7 @@ const AuthPage = () => {
               </form>
             </TabsContent>
 
-            <TabsContent value="signup">
+            {/* <TabsContent value="signup">
               <form onSubmit={handleSignUp} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="signup-name">Full name</Label>
@@ -1020,7 +1020,7 @@ const AuthPage = () => {
                   {emailCooldown.active ? `Wait ${emailCooldown.mmss}` : "Sign Up"}
                 </Button>
               </form>
-            </TabsContent>
+            </TabsContent> */}
           </Tabs>
         </CardContent>
         <CardFooter>
